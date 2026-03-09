@@ -1,17 +1,25 @@
-public class UseCase3PalindromeCheckerApp {
+public class UseCase4PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
-        String input = "level";
-        String reverse = "";
+        String input = "radar";
+        char[] chars = input.toCharArray();
 
-        for(int i = input.length()-1; i >= 0; i--){
-            reverse += input.charAt(i);
+        int start = 0;
+        int end = chars.length - 1;
+
+        boolean isPalindrome = true;
+
+        while(start < end){
+            if(chars[start] != chars[end]){
+                isPalindrome = false;
+                break;
+            }
+            start++;
+            end--;
         }
 
-        if(input.equals(reverse))
-            System.out.println("Palindrome");
-        else
-            System.out.println("Not Palindrome");
+        System.out.println("Input : " + input);
+        System.out.println("Is Palindrome? : " + isPalindrome);
     }
 }
