@@ -1,31 +1,57 @@
-class PalindromeService {
+import java.util.*;
 
-    public boolean checkPalindrome(String input){
+interface PalindromeStrategy{
+    boolean check(String input);
+}
 
-        int start = 0;
-        int end = input.length()-1;
+class StackStrategy implements PalindromeStrategy{
 
-        while(start < end){
-            if(input.charAt(start) != input.charAt(end))
+    public boolean check(String input){
+
+        Stack<Character> stack = new Stack<>();
+
+        for(char c : input.toCharArray())
+            stack.push(c);
+
+        for(char c : input.toCharArray()){
+            if(c != stack.pop())
                 return false;
-
-            start++;
-            end--;
         }
 
         return true;
     }
 }
 
-public class UseCase11PalindromeCheckerApp {
+class DequeStrategy implements PalindromeStrategy{
+
+    public boolean check(String input){
+
+        Deque<Character> deque = new ArrayDeque<>();
+
+        for(char c : input.toCharArray())
+            deque.add(c);
+
+        while(deque.size() > 1){
+            if(deque.removeFirst() != deque.removeLast())
+                return false;
+        }
+
+        return true;
+    }
+}
+
+public class UseCase12PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
-        PalindromeService service = new PalindromeService();
-
         String input = "level";
 
+        PalindromeStrategy strategy = new StackStrategy();
+        // Can switch to new DequeStrategy()
+
+        boolean result = strategy.check(input);
+
         System.out.println("Input : " + input);
-        System.out.println("Is Palindrome? : " + service.checkPalindrome(input));
+        System.out.println("Is Palindrome? : " + result);
     }
 }
